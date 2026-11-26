@@ -23,9 +23,10 @@ esphome:
   name: ${device_name}
 
 esp32:
-  board: esp32-c3-devkitm-1
+  variant: esp32c3
   framework:
-    type: esp-idf
+    advanced:
+      flash_chip: generic
 
 wifi:
   ssid: !secret wifi_ssid
@@ -48,8 +49,8 @@ api:
     key: "${device_api_key}"
 
 ota:
-  platform: esphome
-  password: "${device_password}"
+  - platform: esphome
+    encryption: # No key specified, so use the api key
 
 web_server:
   port: 80
@@ -63,7 +64,7 @@ external_components:
 
 light:
   - platform: esp32_rmt_led_strip
-    rgb_order: RGB              # Many clone boards have color in a GRB order.
+    channel_colors: RGB              # Many clone boards have color in a GRB order.
     chipset: ws2812
     pin: GPIO10
     gamma_correct: 1.0
