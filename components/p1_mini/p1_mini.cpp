@@ -146,6 +146,7 @@ namespace esphome {
                     }
                     break;
                 }
+                m_secondary_p1 = m_secondary_rts != nullptr && m_secondary_rts->state;
                 {
                     char const read_byte{ GetByte() };
                     if (read_byte == '/') {
@@ -436,7 +437,7 @@ namespace esphome {
                 m_crc_position = m_message_buffer_position = 0;
                 m_num_message_loops = m_num_processing_loops = 0;
                 m_data_format = data_formats::UNKNOWN;
-                m_secondary_p1 = m_secondary_rts != nullptr && m_secondary_rts->state;
+                m_secondary_p1 = false;
                 for (auto T : m_ready_to_receive_triggers) T->trigger();
                 break;
             case states::READING_MESSAGE:
